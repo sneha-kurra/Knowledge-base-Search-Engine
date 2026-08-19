@@ -7,7 +7,7 @@ import json
 # -------------------- Gemini LLM --------------------
 class GeminiLLM(LLM):
     api_key: str = Field(...)
-    model_name: str = Field(default="gemini-2.5-pro")
+    model_name: str = Field(default="gemini-3.6-flash")
     url: str = None
 
     def __init__(self, **data):
@@ -43,7 +43,7 @@ class GeminiLLM(LLM):
 # This is the one you'll call in your FastAPI route
 gemini_model = None
 
-def init_llm(api_key: str, model_name: str = "gemini-2.5-pro"):
+def init_llm(api_key: str, model_name: str = "gemini-3.6-flash"):
     """Initialize the global Gemini LLM instance (call once at startup)."""
     global gemini_model
     gemini_model = GeminiLLM(api_key=api_key, model_name=model_name)
